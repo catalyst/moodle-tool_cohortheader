@@ -36,7 +36,7 @@ function tool_cohortheader_before_standard_html_head() {
 
     if (!empty($cohortheaders)) {
         foreach ($cohortheaders as $cohortheader) {
-            $metaheaders[] = $cohortheader->additionalhtmlhead."\n";
+            $metaheaders[] = $cohortheader->additionalhtmlhead . "\n";
         }
         $line = implode(' ', $metaheaders);
     }
@@ -55,7 +55,7 @@ function tool_cohortheader_before_footer() {
 
     if (!empty($cohortheaders)) {
         foreach ($cohortheaders as $cohortheader) {
-            $beforefooter[] = "<span class='tool_cohortheader'>".$cohortheader->additionalhtmlfooter."</span>\n";
+            $beforefooter[] = "<span class='tool_cohortheader'>" . $cohortheader->additionalhtmlfooter . "</span>\n";
         }
 
         $line = implode(' ', $beforefooter);
@@ -74,7 +74,7 @@ function tool_cohortheader_before_standard_top_of_body_html() {
 
     if (!empty($cohortheaders)) {
         foreach ($cohortheaders as $cohortheader) {
-            $topofbody[] = "<span class='tool_cohortheader'>".$cohortheader->additionalhtmltopofbody."</span>\n";
+            $topofbody[] = "<span class='tool_cohortheader'>" . $cohortheader->additionalhtmltopofbody . "</span>\n";
         }
 
         $line = implode(' ', $topofbody);

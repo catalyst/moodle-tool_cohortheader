@@ -44,18 +44,17 @@ $PAGE->set_heading($SITE->fullname);
 $form = new tool_cohortheader\form\edit_form();
 
 if ($id) {
-    $cohortheader = $DB->get_record('tool_cohortheader', array('id' => $id), '*', MUST_EXIST);
+    $cohortheader = $DB->get_record('tool_cohortheader', ['id' => $id], '*', MUST_EXIST);
 }
 
 if ($returnurl) {
     $returnurl = new moodle_url($returnurl);
 } else {
-    $returnurl = new moodle_url('/admin/tool/cohortheader/index.php', array('contextid' => $context->id));
+    $returnurl = new moodle_url('/admin/tool/cohortheader/index.php', ['contextid' => $context->id]);
 }
 
 // Update or insert cohortheader record.
 if ($form->get_data()) {
-
     $form = $form->get_data();
     $cohortid = $form->cohortheaderid;
 
@@ -70,7 +69,6 @@ if ($form->get_data()) {
 
 // Delete record cohortheader record.
 if ($delete) {
-
     $PAGE->url->param('delete', 1);
 
     if ($confirm && confirm_sesskey()) {
@@ -86,14 +84,16 @@ if ($delete) {
     echo $OUTPUT->header();
     echo $OUTPUT->heading($strheading);
 
-    $yesurl = new moodle_url('/admin/tool/cohortheader/edit.php',
-                            array(
+    $yesurl = new moodle_url(
+        '/admin/tool/cohortheader/edit.php',
+        [
                                     'id' => $id,
                                     'delete' => 1,
                                     'confirm' => 1,
                                     'sesskey' => sesskey(),
-                                    'returnurl' => $returnurl->out_as_local_url()
-                                ));
+                                    'returnurl' => $returnurl->out_as_local_url(),
+        ]
+    );
 
     $message = get_string('delconfirm', 'tool_cohortheader');
 

@@ -37,7 +37,7 @@ $PAGE->set_title($SITE->fullname);
 $PAGE->set_heading($SITE->fullname);
 
 $table = new html_table();
-$table->head = array(get_string('name', 'tool_cohortheader'), get_string('edit', 'tool_cohortheader'));
+$table->head = [get_string('name', 'tool_cohortheader'), get_string('edit', 'tool_cohortheader')];
 
 $cohortheaders = tool_cohortheaderspecifichtml_get_all_cohort_header();
 
@@ -45,22 +45,22 @@ if (!empty($cohortheaders)) {
     foreach ($cohortheaders as $cohortheader) {
         $params['contextid'] = $context->id;
         $baseurl = new moodle_url('/admin/tool/cohortheader/index.php', $params);
-        $urlparams = array('id' => $cohortheader->id, 'returnurl' => $baseurl->out_as_local_url(false));
+        $urlparams = ['id' => $cohortheader->id, 'returnurl' => $baseurl->out_as_local_url(false)];
 
         $buttons = [
             html_writer::link(
                 new moodle_url('/admin/tool/cohortheader/edit.php', $urlparams),
                 $OUTPUT->pix_icon('t/edit', get_string('edit')),
-                array('title' => get_string('edit'))
+                ['title' => get_string('edit')]
             ),
             html_writer::link(
-                new moodle_url('/admin/tool/cohortheader/edit.php', $urlparams + array('delete' => 1)),
+                new moodle_url('/admin/tool/cohortheader/edit.php', $urlparams + ['delete' => 1]),
                 $OUTPUT->pix_icon('t/delete', get_string('delete')),
-                array('title' => get_string('delete'))
-            )
+                ['title' => get_string('delete')]
+            ),
         ];
         $line = implode(' ', $buttons);
-        $table->data[] = array($cohortheader->name, $line);
+        $table->data[] = [$cohortheader->name, $line];
     }
 }
 
