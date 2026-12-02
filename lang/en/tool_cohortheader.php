@@ -40,4 +40,5 @@ $string['insertsuccess'] = 'Cohort header has been successfully added';
 $string['managecohortheaders'] = 'Apply cohort headers';
 $string['name'] = 'Name ';
 $string['pluginname'] = 'Cohort based additional html settings';
+$string['privacy:metadata'] = 'The Cohort Header tool stores HTML settings for cohorts but does not store personal data.';
 $string['updatesuccess'] = 'Cohort header has been successfully updated';
