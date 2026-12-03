@@ -25,21 +25,20 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'Cohort based additional html settings';
-$string['cohortheader'] = 'Cohort Header';
-$string['name'] = 'Name ';
-$string['edit'] = 'Edit ';
-$string['cohortselector'] = 'Cohort selector';
+$string['additionalhtmlfooter'] = 'Additional html for footer';
 $string['additionalhtmlhead'] = 'Additional html for head';
 $string['additionalhtmltopofbody'] = 'Additional html for top of body';
-$string['additionalhtmlfooter'] = 'Additional html for footer';
+$string['cohortheader'] = 'Cohort Header';
 $string['cohortselection_help'] = 'Show to cohorts';
-$string['deletecohortheader'] = 'Delete cohort header';
+$string['cohortselector'] = 'Cohort selector';
 $string['delconfirm'] = 'Are you sure you want to delete this cohort header?';
-$string['insertsuccess'] = 'Cohort header has been successfully added';
-$string['updatesuccess'] = 'Cohort header has been successfully updated';
-$string['errorname'] = 'Please enter a name for this cohort header';
+$string['deletecohortheader'] = 'Delete cohort header';
+$string['edit'] = 'Edit ';
 $string['errorconfigcohort'] = 'Please select atleast one cohort to apply this header to.';
+$string['errorname'] = 'Please enter a name for this cohort header';
+$string['insertsuccess'] = 'Cohort header has been successfully added';
 $string['managecohortheaders'] = 'Apply cohort headers';
-
-
+$string['name'] = 'Name ';
+$string['pluginname'] = 'Cohort based additional html settings';
+$string['privacy:metadata'] = 'The Cohort Header tool stores HTML settings for cohorts but does not store personal data.';
+$string['updatesuccess'] = 'Cohort header has been successfully updated';

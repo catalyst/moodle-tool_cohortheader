@@ -53,7 +53,7 @@ function tool_cohortheaderspecifichtml_get_all_cohort_header() {
  */
 function tool_cohortheaderspecifichtml_get_cohort_names($ids) {
     global $DB;
-    $cohortnames = array();
+    $cohortnames = [];
 
     if (!empty($ids)) {
         $result = $DB->get_records_list('cohort', 'id', $ids, 'name', 'name');
@@ -85,7 +85,6 @@ function tool_cohortheader_insert_cohortheader($data) {
     $recordid = $DB->insert_record('tool_cohortheader', $toolcohortheader);
 
     foreach ($chortids as $chortid) {
-
         $toolcohortheadercohort = new \stdClass();
         $toolcohortheadercohort->cohortheaderid = $recordid;
         $toolcohortheadercohort->cohortid = $chortid;
@@ -113,19 +112,24 @@ function tool_cohortheader_update_cohortheader($data) {
 
     $DB->update_record('tool_cohortheader', $toolcohortheader);
 
-    $existingcohorts = $DB->get_records_menu('tool_cohortheader_cohort',
-                                            ['cohortheaderid' => $data->cohortheaderid], '', 'cohortid as id, cohortid');
+    $existingcohorts = $DB->get_records_menu(
+        'tool_cohortheader_cohort',
+        ['cohortheaderid' => $data->cohortheaderid],
+        '',
+        'cohortid as id, cohortid'
+    );
 
     foreach ($existingcohorts as $existingcohort) {
         if (!in_array($existingcohort, $chortids)) {
-            $DB->delete_records('tool_cohortheader_cohort',
-                                ['cohortheaderid' => $data->cohortheaderid, 'cohortid' => $existingcohort]);
+            $DB->delete_records(
+                'tool_cohortheader_cohort',
+                ['cohortheaderid' => $data->cohortheaderid, 'cohortid' => $existingcohort]
+            );
         }
     }
 
     foreach ($chortids as $chortid) {
         if (!in_array($chortid, $existingcohorts)) {
-
             $toolcohortheadercohort = new \stdClass();
             $toolcohortheadercohort->cohortheaderid = $data->cohortheaderid;
             $toolcohortheadercohort->cohortid = $chortid;
@@ -133,7 +137,6 @@ function tool_cohortheader_update_cohortheader($data) {
             $DB->insert_record('tool_cohortheader_cohort', $toolcohortheadercohort);
         }
     }
-
 }
 
 /**
@@ -144,8 +147,8 @@ function tool_cohortheader_update_cohortheader($data) {
 function tool_cohortheader_delete_cohortheader($cohortheader) {
     global $DB;
 
-    $DB->delete_records('tool_cohortheader', array('id' => $cohortheader->id));
-    $DB->delete_records('tool_cohortheader_cohort', array('cohortheaderid' => $cohortheader->id));
+    $DB->delete_records('tool_cohortheader', ['id' => $cohortheader->id]);
+    $DB->delete_records('tool_cohortheader_cohort', ['cohortheaderid' => $cohortheader->id]);
 }
 
 /**
@@ -158,7 +161,6 @@ function tool_cohortheader_get_headers() {
     static $headers = null;
 
     if (is_null($headers)) {
-
         $sql =
             "SELECT DISTINCT ch.*
                FROM {tool_cohortheader} ch
@@ -166,7 +168,7 @@ function tool_cohortheader_get_headers() {
                LEFT JOIN {cohort_members} cm ON cm.cohortid = chc.cohortid
                WHERE cm.userid = ?";
 
-        $headers = $DB->get_records_sql($sql, array($USER->id));
+        $headers = $DB->get_records_sql($sql, [$USER->id]);
     }
 
     return $headers;

@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'tool_cohortheader';
-$plugin->release = '0.4.2';
-$plugin->version = 2021080205;
+$plugin->release = 2021080206;
+$plugin->version = 2021080206;
 $plugin->requires = 2021010800;
 $plugin->maturity = MATURITY_STABLE;

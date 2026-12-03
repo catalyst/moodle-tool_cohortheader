@@ -21,13 +21,15 @@
  * @copyright Catalyst IT 2021
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace tool_cohortheader\form;
+
 defined('MOODLE_INTERNAL') || die;
 
 use moodleform;
 use context_system;
-require_once($CFG->libdir.'/formslib.php');
-require_once($CFG->libdir.'/completionlib.php');
+require_once($CFG->libdir . '/formslib.php');
+require_once($CFG->libdir . '/completionlib.php');
 require_once("$CFG->libdir/resourcelib.php");
 
 /**
@@ -39,7 +41,6 @@ require_once("$CFG->libdir/resourcelib.php");
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class edit_form extends moodleform {
-
     /**
      * Form definition.
      */
@@ -59,8 +60,8 @@ class edit_form extends moodleform {
 
         if (optional_param('id', 0, PARAM_INT)) {
             $id = optional_param('id', 0, PARAM_INT);
-            $cohortheader = $DB->get_record('tool_cohortheader', array('id' => $id), '*', MUST_EXIST);
-            $cohortheadercohorts = $DB->get_records('tool_cohortheader_cohort', array('cohortheaderid' => $id));
+            $cohortheader = $DB->get_record('tool_cohortheader', ['id' => $id], '*', MUST_EXIST);
+            $cohortheadercohorts = $DB->get_records('tool_cohortheader_cohort', ['cohortheaderid' => $id]);
 
             if (!empty($cohortheadercohorts)) {
                 foreach ($cohortheadercohorts as $cohortheadercohort) {
@@ -91,37 +92,50 @@ class edit_form extends moodleform {
         $allcohorts = tool_cohortheaderspecifichtml_get_all_cohorts();
 
         if (!empty($allcohorts)) {
-
             // Transform object to array.
             foreach ($allcohorts as $c) {
                 $allcohorts[$c->id] = format_string($c->name);
             }
 
             $option = [
-                'multiple' => true
+                'multiple' => true,
             ];
 
-            $mform->addElement('autocomplete',
-                               'configcohorts',
-                                get_string('cohortselector', 'tool_cohortheader'),
-                                $allcohorts,
-                                $option);
+            $mform->addElement(
+                'autocomplete',
+                'configcohorts',
+                get_string('cohortselector', 'tool_cohortheader'),
+                $allcohorts,
+                $option
+            );
 
             $mform->setDefault('configcohorts', $configcohorts);
         }
 
-        $mform->addElement('textarea', 'additionalhtmlhead', get_string('additionalhtmlhead', 'tool_cohortheader'),
-            ['rows' => 4, 'cols' => 120]);
+        $mform->addElement(
+            'textarea',
+            'additionalhtmlhead',
+            get_string('additionalhtmlhead', 'tool_cohortheader'),
+            ['rows' => 4, 'cols' => 120]
+        );
         $mform->setType('additionalhtmlhead', PARAM_RAW);
         $mform->setDefault('additionalhtmlhead', $additionalhtmlhead);
 
-        $mform->addElement('textarea', 'additionalhtmltopofbody', get_string('additionalhtmltopofbody', 'tool_cohortheader'),
-            ['rows' => 4, 'cols' => 120]);
+        $mform->addElement(
+            'textarea',
+            'additionalhtmltopofbody',
+            get_string('additionalhtmltopofbody', 'tool_cohortheader'),
+            ['rows' => 4, 'cols' => 120]
+        );
         $mform->setType('additionalhtmltopofbody', PARAM_RAW);
         $mform->setDefault('additionalhtmltopofbody', $additionalhtmltopofbody);
 
-        $mform->addElement('textarea', 'additionalhtmlfooter', get_string('additionalhtmlfooter', 'tool_cohortheader'),
-            ['rows' => 4, 'cols' => 120]);
+        $mform->addElement(
+            'textarea',
+            'additionalhtmlfooter',
+            get_string('additionalhtmlfooter', 'tool_cohortheader'),
+            ['rows' => 4, 'cols' => 120]
+        );
         $mform->setType('additionalhtmlfooter', PARAM_RAW);
         $mform->setDefault('additionalhtmlfooter', $additionalhtmlfooter);
 
@@ -149,7 +163,3 @@ class edit_form extends moodleform {
         return $errors;
     }
 }
-
-
-
-
